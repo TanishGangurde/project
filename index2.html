@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Love ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #180018, #4b0035, #16001b);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    color: #ffb6d9;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #ffd6e8;
+    font-size: 15px;
+    margin-bottom: 35px;
+}
+
+.gift {
+    font-size: 110px;
+    cursor: pointer;
+    animation: bounce 2s infinite;
+    transition: 0.4s;
+}
+
+.gift:hover {
+    transform: scale(1.15);
+}
+
+.click-text {
+    margin-top: 20px;
+    color: #ffb6d9;
+    font-size: 14px;
+}
+
+.message {
+    display: none;
+    margin-top: 25px;
+    animation: appear 1s ease;
+}
+
+.photo {
+    width: 100%;
+    max-width: 320px;
+    height: 380px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 22px;
+    border: 2px solid #ffb6d9;
+    box-shadow: 0 0 30px rgba(255, 79, 154, 0.35);
+    margin-bottom: 25px;
+}
+
+.message h2 {
+    color: #ffb6d9;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.letter {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 182, 217, 0.25);
+    border-radius: 20px;
+    padding: 22px;
+    text-align: left;
+    line-height: 1.9;
+    font-size: 15px;
+    color: #ffe6f2;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.signature {
+    text-align: center;
+    color: #ffb6d9;
+    font-weight: bold;
+    margin-top: 22px;
+    font-size: 17px;
+}
+
+button {
+    margin-top: 25px;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ff4f9a, #e60073);
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(255, 79, 154, 0.3);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+#extraMessage {
+    color: #ffb6d9;
+    margin-top: 20px;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: float 7s linear forwards;
+    z-index: 1;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 400px) {
+    h1 {
+        font-size: 24px;
+    }
+
+    .photo {
+        height: 330px;
+    }
+
+    .letter {
+        padding: 18px;
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Hey, My Favorite Person ❤️</h1>
+
+    <p class="subtitle">
+        I made something special just for you...
+    </p>
+
+    <div class="gift" onclick="openGift()">
+        🎁
+    </div>
+
+    <p class="click-text" id="clickText">
+        Tap the gift to open your surprise
+    </p>
+
+    <div class="message" id="message">
+
+        <img
+            src="8693.jpg"
+            alt="My favorite person ❤️"
+            class="photo"
+        >
+
+        <h2>My Love, ❤️</h2>
+
+        <div class="letter">
+
+            You are not just a part of my life, you are the most beautiful feeling in it.
+
+            Your smile makes my worst days better, and your presence makes even the simplest moments special.
+
+            I may not always express my love perfectly, but my heart chooses you every single day.
+
+            I just want to see you happy, feel loved, and know that you have someone who genuinely cares for you.
+
+            I love you more than words can ever explain, my girl. 🫶🏻💗
+
+            <div class="signature">
+                Love You Unconditionally 💕🫂
+            </div>
+
+        </div>
+
+        <button onclick="showLove()">
+            One More Surprise 💌
+        </button>
+
+        <p id="extraMessage"></p>
+
+    </div>
+
+</div>
+
+<script>
+function openGift() {
+    document.getElementById("message").style.display = "block";
+
+    document.getElementById("clickText").innerHTML =
+        "Your little surprise is here ❤️";
+
+    document.querySelector(".gift").innerHTML = "💝";
+
+    createHearts();
+
+    document.getElementById("message").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function showLove() {
+    document.getElementById("extraMessage").innerHTML =
+        "You are my favorite chapter, my favorite feeling, and my favorite person. ❤️🥹";
+}
+
+function createHearts() {
+    for (let i = 0; i < 35; i++) {
+        let heart = document.createElement("div");
+
+        heart.className = "heart";
+        heart.innerHTML = ["❤️", "💕", "💗", "💖", "🫶🏻"][
+            Math.floor(Math.random() * 5)
+        ];
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        heart.style.animationDuration =
+            (3 + Math.random() * 5) + "s";
+
+        heart.style.fontSize =
+            (15 + Math.random() * 25) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 8000);
+    }
+}
+</script>
+
+</body>
+</html>
